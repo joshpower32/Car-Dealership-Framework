@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +8,12 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://images.pexels.com">
     <link rel="preload" as="image" href="https://images.pexels.com/photos/395537/pexels-photo-395537.jpeg?auto=compress&cs=tinysrgb&w=1600">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Semi+Condensed:wght@700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="consent.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -31,6 +31,8 @@
             <a class="btn btn-primary btn-sm header-cta" href="#contact">Book a test drive</a>
         </div>
     </header>
+
+    <main id="main" tabindex="-1">
 
     <!-- ===== Hero ===== -->
     <section class="hero" id="hero">
@@ -59,7 +61,7 @@
                 <p>Every vehicle is safety-certified and inspection-ready. Click a car for full details.</p>
             </div>
             <div class="inventory-controls">
-                <div class="filters" id="bodyFilters" role="tablist" aria-label="Filter by body type"></div>
+                <div class="filters" id="bodyFilters" role="group" aria-label="Filter by body type"></div>
                 <div class="sort-wrap">
                     <label for="sortSelect">Sort</label>
                     <select id="sortSelect">
@@ -84,10 +86,10 @@
                 <a class="btn btn-primary" href="#contact">Get pre-approved</a>
             </div>
             <div class="calc">
-                <div class="calc-row"><label>Vehicle price</label><div class="calc-input">$<input type="number" id="cPrice" value="29900" min="0" step="500"></div></div>
-                <div class="calc-row"><label>Down payment</label><div class="calc-input">$<input type="number" id="cDown" value="3000" min="0" step="500"></div></div>
-                <div class="calc-row"><label>Term <span id="cTermLabel">60 months</span></label><input type="range" id="cTerm" min="12" max="84" step="12" value="60"></div>
-                <div class="calc-row"><label>Interest rate (APR) <span id="cRateLabel">6.9%</span></label><input type="range" id="cRate" min="0" max="15" step="0.1" value="6.9"></div>
+                <div class="calc-row"><label for="cPrice">Vehicle price</label><div class="calc-input">$<input type="number" id="cPrice" value="29900" min="0" step="500"></div></div>
+                <div class="calc-row"><label for="cDown">Down payment</label><div class="calc-input">$<input type="number" id="cDown" value="3000" min="0" step="500"></div></div>
+                <div class="calc-row"><label for="cTerm">Term <span id="cTermLabel">60 months</span></label><input type="range" id="cTerm" min="12" max="84" step="12" value="60"></div>
+                <div class="calc-row"><label for="cRate">Interest rate (APR) <span id="cRateLabel">6.9%</span></label><input type="range" id="cRate" min="0" max="15" step="0.1" value="6.9"></div>
                 <div class="calc-result">
                     <span>Estimated monthly</span>
                     <strong id="cMonthly">$0</strong>
@@ -105,10 +107,10 @@
                 <p>Buying used should be easy and honest. Here’s how we do it.</p>
             </div>
             <div class="why-grid">
-                <div class="why-card" data-why="0" role="button" tabindex="0" aria-label="150-point inspection — learn more"><span aria-hidden="true">&#128270;</span><h3>150-point inspection</h3><p>Every vehicle is fully inspected and safety-certified before it hits the lot.</p><span class="why-more">Learn more →</span></div>
-                <div class="why-card" data-why="1" role="button" tabindex="0" aria-label="Transparent pricing — learn more"><span aria-hidden="true">&#128176;</span><h3>Transparent pricing</h3><p>No haggling, no surprises — the price you see is a fair market price.</p><span class="why-more">Learn more →</span></div>
-                <div class="why-card" data-why="2" role="button" tabindex="0" aria-label="Flexible financing — learn more"><span aria-hidden="true">&#128203;</span><h3>Flexible financing</h3><p>We work with multiple lenders to get you approved, all credit considered.</p><span class="why-more">Learn more →</span></div>
-                <div class="why-card" data-why="3" role="button" tabindex="0" aria-label="Trade-ins welcome — learn more"><span aria-hidden="true">&#128666;</span><h3>Trade-ins welcome</h3><p>Get a fair value on your current vehicle toward your next one.</p><span class="why-more">Learn more →</span></div>
+                <div class="why-card" data-why="0"><span aria-hidden="true">&#128270;</span><h3><button type="button" class="card-btn">150-point inspection</button></h3><p>Every vehicle is fully inspected and safety-certified before it hits the lot.</p><span class="why-more">Learn more →</span></div>
+                <div class="why-card" data-why="1"><span aria-hidden="true">&#128176;</span><h3><button type="button" class="card-btn">Transparent pricing</button></h3><p>No haggling, no surprises — the price you see is a fair market price.</p><span class="why-more">Learn more →</span></div>
+                <div class="why-card" data-why="2"><span aria-hidden="true">&#128203;</span><h3><button type="button" class="card-btn">Flexible financing</button></h3><p>We work with multiple lenders to get you approved, all credit considered.</p><span class="why-more">Learn more →</span></div>
+                <div class="why-card" data-why="3"><span aria-hidden="true">&#128666;</span><h3><button type="button" class="card-btn">Trade-ins welcome</button></h3><p>Get a fair value on your current vehicle toward your next one.</p><span class="why-more">Learn more →</span></div>
             </div>
         </div>
     </section>
@@ -126,7 +128,7 @@
                     <li><b>Hours</b>Mon–Fri 9–7 · Sat 9–5 · Sun closed</li>
                 </ul>
             </div>
-            <form class="inquiry-form" id="inquiryForm">
+            <form class="inquiry-form" id="inquiryForm" data-consent-purpose="respond to my vehicle inquiry" data-consent-marketing>
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none !important" aria-hidden="true">
                 <div class="field-row">
                     <div class="field"><label>Name<input name="name" required></label></div>
@@ -141,6 +143,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ===== Footer ===== -->
     <footer class="site-footer">
         <div class="wrap footer-grid">
@@ -148,16 +152,18 @@
                 <a href="#top" class="brand brand--footer"><span class="brand-mark" aria-hidden="true">&#9211;</span><span class="brand-name">APEX<span>AUTO</span></span></a>
                 <p class="muted">Quality pre-owned vehicles,<br>Hamilton, Ontario.</p>
             </div>
-            <div><h4>Inventory</h4><p class="muted">SUVs · Sedans · Trucks<br>Hatchbacks · EVs &amp; Hybrids</p></div>
-            <div><h4>Contact</h4><p class="muted"><a href="tel:+19055550177">(905) 555-0177</a><br><a href="mailto:sales@apexauto.example">sales@apexauto.example</a><br>Dealer #ON-44231</p></div>
+            <div><h3 class="ps-h4">Inventory</h3><p class="muted">SUVs · Sedans · Trucks<br>Hatchbacks · EVs &amp; Hybrids</p></div>
+            <div><h3 class="ps-h4">Contact</h3><p class="muted"><a href="tel:+19055550177">(905) 555-0177</a><br><a href="mailto:sales@apexauto.example">sales@apexauto.example</a><br>Dealer #ON-44231</p></div>
         </div>
         <div class="wrap footer-bottom">
             <small>&copy; <span id="year"></span> Apex Auto — Website by <a href="https://joshpower32.github.io/Power-Studio-Storefront/" target="_blank" rel="noopener">PowerStudio</a>. Placeholder photography via <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>.</small>
         </div>
+    
+        <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
     </footer>
 
     <!-- ===== Vehicle detail modal ===== -->
-    <div class="modal" id="vehicleModal" aria-hidden="true">
+    <div class="modal" id="vehicleModal" aria-hidden="true" data-ps-dialog>
         <div class="modal-card">
             <button class="icon-btn modal-close" id="vehicleClose" aria-label="Close">&times;</button>
             <div id="vehicleModalBody"></div>
@@ -168,5 +174,9 @@
     <div class="toast" id="toast" hidden></div>
 
     <script src="app.js"></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
+    <script src="form-consent.js"></script>
+    <script src="dialog-a11y.js"></script>
 </body>
 </html>

@@ -100,9 +100,9 @@ let sortMode = "featured";
 function renderFilters() {
   const bodies = ["All", ...new Set(VEHICLES.map((v) => v.body))];
   const el = $("bodyFilters");
-  el.innerHTML = bodies.map((b) => `<button class="filter-chip ${b === activeBody ? "active" : ""}" data-body="${b}">${esc(b)}</button>`).join("");
+  el.innerHTML = bodies.map((b) => `<button type="button" class="filter-chip ${b === activeBody ? "active" : ""}" aria-pressed="${b === activeBody}" data-body="${b}">${esc(b)}</button>`).join("");
   el.querySelectorAll(".filter-chip").forEach((b) =>
-    b.addEventListener("click", () => { activeBody = b.dataset.body; renderFilters(); renderGrid(); }));
+    b.addEventListener("click", () => { activeBody = b.dataset.body; renderFilters(); document.querySelector("#bodyFilters .filter-chip.active")?.focus(); renderGrid(); }));
 }
 
 function sortVehicles(list) {
@@ -120,22 +120,21 @@ function renderGrid() {
     const badge = v.badge
       ? `<span class="v-badge ${v.badgeSold ? "sold" : v.badgeAlt ? "alt" : ""}">${esc(v.badge)}</span>` : "";
     return `
-    <article class="vehicle-card" data-id="${v.id}" tabindex="0" role="button" aria-label="View ${esc(title(v))}">
+    <article class="vehicle-card" data-id="${v.id}">
       <div class="vehicle-media" data-id="${v.id}">${vehMedia(v, i + 1)}${badge}</div>
       <div class="vehicle-body">
-        <h3 class="v-title">${esc(title(v))}</h3>
+        <h3 class="v-title"><button type="button" class="card-btn">${esc(title(v))}</button></h3>
         <span class="v-price">${money(v.price)}</span>
         <div class="v-specs">
           <span>&#9201; ${kmFmt(v.km)}</span><span>&#9881; ${esc(v.trans)}</span>
           <span>&#9889; ${esc(v.fuel)}</span><span>&#128663; ${esc(v.drive)}</span>
         </div>
-        <span class="btn btn-ghost btn-sm v-cta">View details</span>
+        <span class="btn btn-ghost btn-sm v-cta" aria-hidden="true">View details</span>
       </div>
     </article>`;
   }).join("");
   grid.querySelectorAll(".vehicle-card").forEach((card) => {
     card.addEventListener("click", () => openVehicle(card.dataset.id));
-    card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVehicle(card.dataset.id); } });
   });
 }
 
@@ -208,7 +207,6 @@ function openWhy(i) {
 document.querySelectorAll(".why-card[data-why]").forEach((c) => {
   const open = () => openWhy(+c.dataset.why);
   c.addEventListener("click", open);
-  c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
 });
 
 // --- Finance calculator -------------------------------------------------
@@ -255,6 +253,7 @@ $("inquiryForm").addEventListener("submit", async (e) => {
   fd.append("from_name", CONFIG.businessName);
   btn.disabled = true; const orig = btn.textContent; btn.textContent = "Sending…";
   try {
+    if (window.PSFormConsent) PSFormConsent.stamp(fd); // timestamped privacy/marketing consent
     const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const data = await res.json();
     if (res.ok && data.success) {
